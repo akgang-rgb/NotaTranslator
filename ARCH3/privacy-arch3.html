@@ -39,8 +39,8 @@
 <h3>Google Drive — synchronisation chiffrée</h3>
 <p>Si vous activez la synchronisation, l'extension demande l'autorisation Google limitée au <strong>dossier applicatif caché</strong> de l'extension dans votre Drive (portée <code>drive.appdata</code>). Elle ne voit ni ne modifie aucun autre fichier de votre Drive. Le contenu synchronisé est <strong>chiffré (AES-GCM) avec votre phrase de chiffrement partagée avant tout envoi</strong> : Google ne stocke que du chiffrement, que vous seul(e) pouvez lire. Vous pouvez révoquer l'accès à tout moment via <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> ; la suppression de l'application dans Drive supprime les données synchronisées.</p>
 
-<h3>Discord — liens vers vos webhooks</h3>
-<p>Si vous configurez vos propres webhooks Discord, l'extension y envoie les liens d'articles trouvés, vers le serveur que vous avez choisi. L'extension ne crée aucun compte et n'envoie rien ailleurs.</p>
+<h3>Discord — lecture de vos salons par votre bot</h3>
+<p>Si vous configurez votre propre bot Discord — jeton créé par vos soins — et la liste des salons à suivre, l'extension lit les messages de ces salons, en lecture seule, pour en extraire les liens utiles à votre pile. Elle n'envoie rien à Discord : aucun message publié, aucun webhook, aucun compte créé. Le jeton est conservé dans le coffre chiffré de l'extension.</p>
 
 <h3>Fournisseurs d'IA — extraits de la page en cours</h3>
 <p>Si vous activez l'IA distante avec votre propre clé API (OpenAI, OpenRouter, Groq, etc.), des extraits de la page en cours sont transmis au fournisseur que vous avez configuré, pour générer des résumés ou aides à la lecture. La politique de ce fournisseur s'applique alors à ces requêtes.</p>
@@ -81,8 +81,8 @@
 <h3>Google Drive — encrypted sync</h3>
 <p>If you enable sync, the extension requests the Google authorization limited to the extension's <strong>hidden app-data folder</strong> in your Drive (scope <code>drive.appdata</code>). It can neither see nor modify any other file in your Drive. Synced content is <strong>encrypted (AES-GCM) with your shared passphrase before any upload</strong>: Google stores only ciphertext only you can read. You can revoke access anytime at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>; deleting the app in Drive removes the synced data.</p>
 
-<h3>Discord — links to your webhooks</h3>
-<p>If you configure your own Discord webhooks, the extension posts the discovered article links to the server you chose. It creates no account and sends nothing anywhere else.</p>
+<h3>Discord — reading your channels with your own bot</h3>
+<p>If you configure your own Discord bot — token created by you — and the list of channels to follow, the extension reads the messages of those channels, read-only, to extract the links useful to your stack. It sends nothing to Discord: no message posted, no webhook, no account created. The token is kept in the extension’s encrypted vault.</p>
 
 <h3>AI providers — excerpts of the current page</h3>
 <p>If you enable remote AI with your own API key (OpenAI, OpenRouter, Groq, etc.), excerpts of the current page are sent to the provider you configured, to generate summaries or reading aids. That provider's policy then applies to those requests.</p>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuto clés API — Archè (ARCH3)</title>
+<link rel="icon" href="images/icon32.png" sizes="32x32">
+<link rel="stylesheet" href="arch3.css">
+</head>
+<body>
+
+<nav class="nav" style="flex-wrap:wrap;row-gap:.15rem">
+  <a class="brand" href="index.html"><img src="images/icon32.png" alt="">ARCHƎ</a>
+  <a class="plain" href="index.html#fonctionnalites">Fonctionnalités</a>
+  <a class="plain" href="tuto-discord.html">Tuto Discord</a>
+  <a class="plain" href="tuto-avancees.html">Fonctions avancées</a>
+  <span class="spacer"></span>
+  <a class="plain" href="privacy-arch3.html">Confidentialité</a>
+</nav>
+
+<div class="narrow" style="padding-top:2.6rem">
+
+<h1><span class="kicker">Tutoriel · 15 minutes</span>Créer ses comptes et ses clés API</h1>
+<p class="lede">Chaque service se configure avec <b>vos propres comptes</b> et <b>vos propres clés</b> — souvent gratuits d'évaluation. Archè ne fournit ni compte ni clé : tout vient de vous, et tout est révocable quand vous voulez. Cette page vous accompagne pas à pas, fournisseur par fournisseur.</p>
+
+<div class="callout"><b>Où vivent vos clés</b> : dans le <b>coffre chiffré</b> de l'extension — jamais en clair, jamais intégrées à l'archive, jamais affichées. Deux habitudes à prendre : laisser un champ de clé <b>vide à l'enregistrement pour conserver la valeur déjà enregistrée</b>, et utiliser les boutons <b>« Tester … »</b> pour vérifier chaque connexion. Les offres gratuites et les quotas dépendent du fournisseur et peuvent changer. Détails dans la <a href="privacy-arch3.html">politique de confidentialité</a>.</div>
+
+<h2>Créer un compte d'évaluation</h2>
+<p>La démarche est la même partout, quel que soit le fournisseur :</p>
+<ol class="steps">
+  <li>Ouvrez la page des clés du fournisseur (liens plus bas) et <b>inscrivez-vous avec votre adresse e-mail</b>. Les offres d'évaluation sont la plupart du temps gratuites, dans la limite des quotas du fournisseur.</li>
+  <li><b>Acceptez les conditions</b> d'utilisation du service.</li>
+  <li>Ouvrez la <b>page des clés API</b> du tableau de bord.</li>
+  <li>Cliquez <b>Créer une clé</b>, puis copiez-la : elle n'est affichée qu'<b>une seule fois</b>. Rangez-la dans un gestionnaire de mots de passe.</li>
+  <li>Collez-la dans les options d'Archè, dans le champ correspondant (libellés exacts listés plus bas).</li>
+  <li><b>Enregistrer</b>, puis cliquez le bouton <b>« Tester … »</b> de la même section.</li>
+</ol>
+
+<div class="callout warn"><b>Une clé, c'est un secret</b> — comme un mot de passe. Ne la partagez jamais (ni par courriel, ni dans une capture d'écran), et ne la collez jamais dans un document partagé. En cas de fuite : <b>régénérez la clé côté fournisseur</b> (l'ancienne est révoquée), puis recollez la nouvelle dans les options d'Archè. Vos clés ne quittent jamais le coffre chiffré de l'extension.</div>
+
+<h2>Les fournisseurs d'IA</h2>
+<p>Tout se passe dans la section <b>« Moteur IA — fournisseurs »</b> des options. Chaque fournisseur a sa case d'activation, son champ de clé et son bouton de test ; cochez, collez, enregistrez, testez. Vous pouvez activer un seul fournisseur — ou plusieurs : c'est vous qui décidez.</p>
+
+<div class="grid">
+  <div class="card">
+    <h3>Groq — pour commencer</h3>
+    <p>Clé sur <a href="https://console.groq.com/keys" rel="noopener">console.groq.com/keys</a>. Offre gratuite soumise à ses limites.</p>
+    <p>Dans les options : cochez <b>« Activer Groq »</b>, collez la clé dans <b>« Clé API Groq »</b>, cliquez <b>« Tester Groq »</b>.</p>
+    <p>Modèle conseillé : <code>llama-3.3-70b-versatile</code>. Aucune clé OpenAI/ChatGPT n'est nécessaire — c'est la porte d'entrée la plus simple.</p>
+  </div>
+  <div class="card">
+    <h3>OpenRouter</h3>
+    <p>Clé sur <a href="https://openrouter.ai/keys" rel="noopener">openrouter.ai/keys</a>. Un seul compte pour des <b>dizaines de modèles</b>, dont beaucoup gratuits.</p>
+    <p>Dans les options : <b>« Activer OpenRouter »</b>, clé dans <b>« Clé API OpenRouter »</b>, <b>« Tester OpenRouter »</b>. Le test exige une clé : « Saisissez une clé OpenRouter pour le test. »</p>
+  </div>
+  <div class="card">
+    <h3>Google Gemini</h3>
+    <p>Clé via <a href="https://aistudio.google.com/apikey" rel="noopener">aistudio.google.com/apikey</a> (Google AI Studio), avec un compte Google.</p>
+    <p>Dans les options : <b>« Activer Gemini »</b>, clé dans <b>« Clé API Gemini »</b>, <b>« Tester Gemini »</b>.</p>
+  </div>
+  <div class="card">
+    <h3>OpenAI</h3>
+    <p>Clé sur <a href="https://platform.openai.com/api-keys" rel="noopener">platform.openai.com/api-keys</a>. Service payant à l'usage.</p>
+    <p>Dans les options : <b>« Activer OpenAI »</b>, clé dans <b>« Clé API OpenAI »</b>, renseignez le champ <b>« Modèle »</b>, puis <b>« Tester OpenAI »</b>.</p>
+  </div>
+</div>
+
+<h2>Jev — le modèle qui choisit</h2>
+<p>Jev (TypeSafe) est un modèle <b>décisionnel probabiliste</b> : il ne rédige pas, il <b>choisit</b>. Sa section dans les options s'intitule <b>« Jev (TypeSafe) — choix des pages »</b>, et son champ se nomme <b>« Clé API TypeSafe (Jev) »</b>.</p>
+<ol class="steps">
+  <li>Clé d'essai : <a href="https://console.typesafe.ai/keys" rel="noopener">console.typesafe.ai/keys</a>.</li>
+  <li>Collez-la dans <b>« Clé API TypeSafe (Jev) »</b>, puis enregistrez et testez la connexion.</li>
+  <li>Une fois la clé en place, la liste des pages trouvées lui est soumise (question <em>Choice</em> sur <code>api.typesafe.ai</code>, modèle <code>jev-1.13.0</code>) : c'est <em>sa</em> page qui vous est proposée, avec sa confiance affichée dans la popup (ex. <code>· Jev : 0.87</code>).</li>
+</ol>
+<div class="callout"><b>Sans clé — ou si l'appel échoue</b> — la sélection notée locale reprend la main : rien ne casse, simplement.</div>
+
+<h2>Recherche web</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Brave Search</h3>
+    <p>Clé API sur <a href="https://brave.com/search/api/" rel="noopener">brave.com/search/api</a>, à coller dans le champ <b>« Clé API Brave Search »</b>.</p>
+    <p><b>Important</b> : les nouveaux comptes n'ont plus d'offre entièrement gratuite. Chaque plan inclut <b>5 $ de crédit mensuel offert (≈ 1 000 requêtes)</b>, mais <b>Brave impose une carte bancaire même pour cet usage</b>. Réglez la <b>limite de dépense mensuelle du tableau de bord à 5 $</b> pour ne jamais être facturé.</p>
+    <p>Sans clé, Brave est simplement ignoré.</p>
+  </div>
+  <div class="card">
+    <h3>SearXNG — aucune clé</h3>
+    <p>Le champ <b>« Instance SearXNG personnalisée »</b> accepte une instance <b>auto-hébergée ou de confiance</b>. <b>Vide = instances publiques de la chaîne</b>, aucun réglage nécessaire.</p>
+    <p>SearXNG agrège Google, Bing et DuckDuckGo <b>sans quota</b> — la porte d'entrée vers les moteurs généralistes depuis que Google a fermé son API en 2026.</p>
+  </div>
+</div>
+<div class="callout">Ordre de repli de la recherche : <b>SearXNG → Brave → Qwant → Wikimedia</b>. Chaque maillon ne sert que si le précédent est indisponible ou non configuré.</div>
+
+<h2>YouTube</h2>
+<p>Trois étapes dans Google Cloud, puis un seul champ dans les options :</p>
+<ol class="steps">
+  <li>Dans Google Cloud, sur un <b>projet dédié</b>, activez l'API <b>YouTube Data API v3</b>.</li>
+  <li>Créez une clé <b>restreinte à cette API uniquement</b> (la restriction se règle à la création de la clé).</li>
+  <li>Collez-la dans le champ <b>« YouTube — clé API (Google Cloud, ~100 recherches/jour gratuite) »</b>, puis <b>Enregistrer</b>.</li>
+</ol>
+<div class="callout">Quota quotidien : <b>10 000 unités ≈ 100 recherches</b> — très au-dessus des besoins. <b>Sans clé, aucune requête n'est envoyée.</b></div>
+
+<h2>Après la configuration</h2>
+<ol class="steps">
+  <li><b>Consentement IA</b> : cochez <b>« J'autorise l'envoi du résumé limité au(x) fournisseur(s) IA sélectionné(s) »</b>. Cette case est requise pour que des extraits partent vers le fournisseur — sans elle, rien ne sort de votre appareil. Portée exacte des envois dans la <a href="privacy-arch3.html">politique de confidentialité</a>.</li>
+  <li><b>Testez chaque connexion</b> avec les boutons « Tester Groq », « Tester OpenRouter », « Tester Gemini », « Tester OpenAI »… avant de considérer un service comme opérationnel.</li>
+  <li><b>Laissez un champ de clé vide à l'enregistrement pour conserver la valeur déjà enregistrée</b> — ce n'est pas une perte, c'est le comportement prévu.</li>
+  <li><b>Révocation</b> : tout est révocable depuis les options, et côté fournisseur (ex. régénérer la clé, ce qui révoque l'ancienne). Rien ne part vers l'éditeur.</li>
+</ol>
+
+<h2>Si ça ne fonctionne pas</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Aucun fournisseur activé</h3>
+    <p>Cochez <b>« Activer … »</b> pour au moins un fournisseur, ou saisissez une clé dans le champ correspondant. Une clé collée sans la case cochée ne suffit pas.</p>
+  </div>
+  <div class="card">
+    <h3>Le test échoue</h3>
+    <p>Vérifiez : clé <b>incomplète ou entourée d'espaces</b> (recollez-la proprement), clé du <b>mauvais fournisseur</b> collée dans le champ, ou <b>quota épuisé</b> côté fournisseur.</p>
+  </div>
+  <div class="card">
+    <h3>Le champ est vide après enregistrement</h3>
+    <p>C'est le comportement prévu : un champ de clé laissé <b>vide à l'enregistrement conserve la valeur déjà enregistrée</b>. Ce n'est pas une erreur — la clé est au coffre.</p>
+  </div>
+  <div class="card">
+    <h3>SearXNG vide ou en erreur</h3>
+    <p>Si votre instance personnalisée est indisponible ou que le champ est vide, les <b>instances publiques de la chaîne prennent le relais automatiquement</b>. Rien à faire.</p>
+  </div>
+</div>
+
+<p style="margin-top:2.2rem">Pour aller plus loin : <a href="tuto-drive.html">Synchro Drive</a> · <a href="tuto-discord.html">Tuto Discord</a> · <a href="tuto-avancees.html">Fonctions avancées</a>.</p>
+
+</div>
+
+<footer>
+  <p>Archè (ARCH3) · v1.0.1 · <a href="index.html">Accueil</a> · <a href="privacy-arch3.html">Confidentialité</a> · Contact : <a href="mailto:dorsal.buscs9l@icloud.com">dorsal.buscs9l@icloud.com</a></p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuto Drive — Archè (ARCH3)</title>
+<link rel="icon" href="images/icon32.png" sizes="32x32">
+<link rel="stylesheet" href="arch3.css">
+</head>
+<body>
+
+<nav class="nav" style="flex-wrap:wrap;row-gap:.15rem">
+  <a class="brand" href="index.html"><img src="images/icon32.png" alt="">ARCHƎ</a>
+  <a class="plain" href="index.html#fonctionnalites">Fonctionnalités</a>
+  <a class="plain" href="tuto-discord.html">Tuto Discord</a>
+  <a class="plain" href="tuto-avancees.html">Fonctions avancées</a>
+  <span class="spacer"></span>
+  <a class="plain" href="privacy-arch3.html">Confidentialité</a>
+</nav>
+
+<div class="narrow" style="padding-top:2.6rem">
+
+<h1><span class="kicker">Tutoriel · 5 minutes</span>Synchroniser avec Google Drive</h1>
+<p class="lede">Facultatif, désactivé par défaut. La synchronisation place une copie de vos données dans <b>votre propre</b> Google Drive, <b>chiffrées sur votre appareil avant tout envoi</b>. Vos données restent chez vous, et votre pile vous suit sur vos appareils.</p>
+
+<div class="callout"><b>Vos données restent chez vous.</b> Google ne stocke que du chiffrement, que vous seul(e) pouvez lire. Le proxy de jetons de l'éditeur ne voit que l'échange du jeton, jamais vos données. Et l'éditeur ne reçoit rien : aucune pile, aucune observation, aucune phrase. La portée exacte est décrite dans la <a href="privacy-arch3.html">politique de confidentialité</a> (section Google Drive).</div>
+
+<h2>Le schéma</h2>
+<div style="overflow-x:auto"><svg viewBox="0 0 920 550" style="width:100%;min-width:680px;height:auto" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>Schéma de la synchronisation Google Drive chiffrée</title>
+  <desc>Votre extension chiffre les données localement (AES-256-GCM) et les dépose dans le dossier applicatif caché appDataFolder de votre Google Drive, via l'autorisation OAuth à portée unique drive.appdata. Sur Safari et iPhone, un proxy de jetons hébergé par l'éditeur échange le code d'autorisation contre un jeton d'accès sans voir aucune donnée utilisateur. Un autre appareil peut relire et fusionner les mêmes fichiers chiffrés. La phrase de chiffrement ne quitte jamais votre appareil.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2ff3ff"/>
+    </marker>
+    <marker id="arrDim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7e97a2"/>
+    </marker>
+  </defs>
+
+  <!-- ======== flèches OAuth (haut) ======== -->
+  <path d="M 200 150 V 55 H 710 V 149" fill="none" stroke="#2ff3ff" stroke-opacity=".85" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="455" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#cfe4ea">demandes d'autorisation OAuth</text>
+  <text x="455" y="46" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#7e97a2">(portée drive.appdata)</text>
+
+  <path d="M 780 150 V 100 H 717 M 703 100 H 207 M 193 100 H 120 V 149" fill="none" stroke="#2ff3ff" stroke-opacity=".85" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="455" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#cfe4ea">consentement + jeton / code d'autorisation</text>
+
+  <!-- ======== boîte : votre appareil ======== -->
+  <rect x="30" y="150" width="250" height="116" rx="10" fill="#0d151d" stroke="#16242e"/>
+  <text x="155" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2ff3ff">VOTRE APPAREIL</text>
+  <text x="155" y="196" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#cfe4ea">extension ARCHƎ</text>
+  <text x="155" y="222" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#cfe4ea">chiffrement local AES-256-GCM</text>
+  <text x="155" y="240" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#7e97a2">coffre : phrase, clés IA</text>
+
+  <!-- ======== boîte : VPS proxy de jetons ======== -->
+  <rect x="372" y="165" width="186" height="86" rx="10" fill="#0d151d" stroke="#16242e"/>
+  <text x="465" y="186" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2ff3ff">VPS DE L'ÉDITEUR</text>
+  <text x="465" y="205" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#cfe4ea">proxy de jetons</text>
+  <text x="465" y="224" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#7e97a2">arche-token-proxy · HTTPS</text>
+  <text x="465" y="244" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#2ff3ff">aucune donnée de lecture</text>
+
+  <!-- ======== échange extension ↔ proxy ======== -->
+  <path d="M 281 195 H 371" fill="none" stroke="#2ff3ff" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M 372 230 H 281" fill="none" stroke="#2ff3ff" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="326" y="187" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#7e97a2">code (PKCE)</text>
+  <text x="326" y="249" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#7e97a2">access_token</text>
+  <text x="345" y="282" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#cfe4ea">échange du code contre access_token (PKCE)</text>
+  <text x="345" y="300" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#cfe4ea">le proxy ne voit QUE cet échange — aucune donnée</text>
+
+  <!-- ======== flèche : fichiers chiffrés → Drive ======== -->
+  <path d="M 155 266 V 342 H 677 M 691 342 H 720 V 267" fill="none" stroke="#2ff3ff" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="430" y="330" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#cfe4ea">fichiers chiffrés AES-256-GCM → appDataFolder/arch3_data</text>
+
+  <!-- ======== boîte : Google ======== -->
+  <rect x="660" y="150" width="230" height="116" rx="10" fill="#0d151d" stroke="#16242e"/>
+  <text x="775" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2ff3ff">GOOGLE</text>
+  <text x="775" y="196" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#cfe4ea">compte OAuth + Drive</text>
+  <text x="775" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#7e97a2">dossier applicatif caché</text>
+  <text x="775" y="232" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#7e97a2">appDataFolder/arch3_data</text>
+  <text x="775" y="254" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#2ff3ff">ne stocke que du chiffrement</text>
+
+  <!-- ======== étiquette pointillée sous l'appareil ======== -->
+  <rect x="42" y="358" width="226" height="48" rx="8" fill="#0d151d" stroke="#7e97a2" stroke-dasharray="5 4"/>
+  <text x="155" y="377" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#7e97a2">phrase de chiffrement :</text>
+  <text x="155" y="394" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#2ff3ff">reste ici, jamais envoyée</text>
+
+  <!-- ======== autre appareil ↔ Google ======== -->
+  <path d="M 684 267 V 399" fill="none" stroke="#7e97a2" stroke-width="1.5" marker-end="url(#arrDim)"/>
+  <path d="M 876 399 V 267" fill="none" stroke="#7e97a2" stroke-width="1.5" marker-end="url(#arrDim)"/>
+  <text x="780" y="468" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#7e97a2">fichiers des autres</text>
+  <text x="780" y="484" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#7e97a2">appareils — fusion locale</text>
+  <rect x="660" y="400" width="230" height="52" rx="10" fill="#0d151d" stroke="#7e97a2" stroke-dasharray="5 4"/>
+  <text x="775" y="422" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#cfe4ea">VOTRE AUTRE APPAREIL</text>
+  <text x="775" y="441" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#7e97a2">(même compte, même phrase)</text>
+
+  <!-- ======== légende ======== -->
+  <rect x="30" y="498" width="860" height="40" rx="10" fill="#0d151d" stroke="#16242e"/>
+  <text x="460" y="523" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#cfe4ea">Éditeur : aucune donnée · Google : chiffrement seul · Vous : la clé et le clair</text>
+</svg></div>
+
+<h2>Activer la synchronisation</h2>
+<ol class="steps">
+  <li>Ouvrez les réglages d'Archè (clic sur l'icône → Options), section <b>Synchronisation chiffrée Google Drive</b>. Cochez <b>« Activer la synchronisation Drive (consentement explicite) »</b>, puis <b>enregistrez</b>.</li>
+  <li>Définissez le champ <b>« Mot de passe de chiffrement (le même pour tous vos appareils) »</b> : cette phrase protège les données synchronisées. Elle doit contenir <b>au moins 12 caractères</b> — sinon : « La phrase de chiffrement doit contenir au moins 12 caractères. ». Elle n'est <em>jamais</em> envoyée : elle reste dans le coffre local, avec vos clés IA. Après enregistrement : « Phrase enregistrée — laissez vide pour la conserver ». Gardez-la dans un gestionnaire de mots de passe — jamais par courriel.</li>
+  <li>Cliquez <b>« Se connecter et synchroniser maintenant »</b>.</li>
+  <li>La fenêtre Google demande votre consentement, avec une portée unique (<code>drive.appdata</code>) : accès au seul dossier applicatif caché de l'extension, à rien d'autre. Autorisez. En cas de refus : « Autorisation Google Drive refusée. » — relancez la connexion quand vous le souhaitez.</li>
+  <li>Sur chaque autre appareil : même compte Google, <b>même phrase</b>. La première synchronisation de chaque appareil doit être déclenchée manuellement avec la même phrase, sinon le déchiffrement des fichiers déjà présents est impossible.</li>
+  <li><b>Facultatif</b> : cochez <b>« Synchroniser également les paramètres fonctionnels (facultatif, sans clés ni secrets) »</b> si vous voulez retrouver vos réglages d'un appareil à l'autre — sans aucune clé ni secret dans la charge.</li>
+</ol>
+
+<div class="callout warn"><b>Statut « Testing » du consentement Google.</b> Tant que l'application n'est pas validée par Google, l'écran de consentement affiche un avertissement « application non validée » — c'est attendu, la portée demandée reste limitée au dossier applicatif. Dans ce mode, le jeton d'actualisation Google expire au bout de <b>7 jours</b> : une ré-authentification peut vous être demandée périodiquement, un simple passage par « Se connecter et synchroniser maintenant » suffit.</div>
+
+<h2>Comment fonctionne l'authentification</h2>
+<p>La synchronisation utilise <b>OAuth</b> avec la portée unique <code>drive.appdata</code> : l'extension n'accède qu'au dossier applicatif caché <code>appDataFolder/arch3_data</code> de votre Drive, invisible dans l'interface Google Drive (le bouton <b>« Ouvrir Google Drive ↗ »</b> des options ouvre votre Drive classique — le dossier n'y apparaît pas, c'est volontaire). Google ne voit que des métadonnées : noms de familles de données, identifiants d'installation aléatoires et charges <b>chiffrées</b>. Les URLs et titres collectés sont dans les charges chiffrées ; Google ne les voit pas.</p>
+<p>Le service de l'éditeur n'a qu'un rôle de <b>proxy de jetons</b> (<code>arche-token-proxy</code>, HTTPS, sur le domaine de l'éditeur). Sur <b>Safari et iPhone</b> — et sur Chrome avec le client web — l'extension ouvre le consentement Google dans un onglet, récupère le <b>code d'autorisation</b> (PKCE) et l'envoie au proxy ; celui-ci ajoute le <code>client_secret</code> (qui n'est jamais embarqué dans l'extension) et ne renvoie <b>que l'access_token</b>. Le proxy ne voit <em>aucune donnée utilisateur</em> : pas de pile, pas d'observations, pas de phrase.</p>
+<p>Sur <b>Chrome</b> avec le client d'extension embarqué, l'échange se fait directement avec Google (<code>getAuthToken</code> / <code>launchWebAuthFlow</code>), sans passer par le proxy.</p>
+<div class="callout"><b>Révocation.</b> Vous pouvez retirer l'accès à tout moment via <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>. Révoquer ou désactiver la synchronisation stoppe les futurs transferts, sans supprimer les fichiers déjà déposés dans votre Drive.</div>
+
+<h2>Sauvegarde et synchronisation</h2>
+<p>Trois familles de données sont synchronisées : les <b>observations</b>, les <b>propositions</b> (pile, archive, retours) et les <b>paramètres fonctionnels</b> — ces derniers seulement si vous activez l'option dédiée. Sont <b>jamais</b> synchronisés : les clés IA, les jetons, la phrase de chiffrement, les identifiants d'installation, l'état Xenolith et les réglages (hors option dédiée ci-dessus).</p>
+<div class="grid">
+  <div class="card">
+    <h3>Votre pile vous suit</h3>
+    <p>Chaque appareil garde <b>son</b> fichier chiffré par famille. À la synchronisation, l'extension lit les fichiers des autres appareils, déchiffre localement, fusionne puis réécrit. Les suppressions se propagent par marqueurs (« tombstones ») : rien ne ressuscite.</p>
+  </div>
+  <div class="card">
+    <h3>Synchronisation automatique</h3>
+    <p>Elle se déclenche au démarrage du navigateur, toutes les heures (au moins 20 minutes entre deux synchros automatiques) et après chaque modification (anti-rafale d'environ 2 secondes), en plus du bouton manuel. Sans jeton en cache, elle s'abstient : jamais de fenêtre Google en arrière-plan.</p>
+  </div>
+  <div class="card">
+    <h3>Ce qui ne synchro pas</h3>
+    <p>Clés IA, jetons, phrase de chiffrement, identifiants d'installation, état Xenolith et réglages restent sur l'appareil — toujours. Désactiver la synchronisation ne supprime rien sur le Drive.</p>
+  </div>
+  <div class="card">
+    <h3>Phrase perdue</h3>
+    <p>La phrase est la clé : elle n'est ni envoyée ni sauvegardée dans la charge synchronisée. Si votre coffre local a été effacé et que la phrase est perdue, ressaisissez la <b>même phrase</b> sur un appareil puis synchronisez pour retrouver les données conservées dans le Drive.</p>
+  </div>
+</div>
+
+<h2>Gérer et effacer</h2>
+<ol class="steps">
+  <li><b>Désactiver la synchronisation</b> : décochez l'option dans les réglages. Les prochains transferts s'arrêtent — « Désactiver ne supprime rien sur le Drive. »</li>
+  <li><b>Effacer les données — « Tous les appareils »</b> : efface le coffre local, purge le dossier Drive et dépose un marqueur horodaté ; les autres appareils constatent l'effacement à leur prochaine synchronisation.</li>
+  <li><b>Effacer les données — « Cet appareil seulement »</b> : efface le coffre de cet appareil ; les autres appareils conserveront leurs données et les repropageront à la synchro suivante.</li>
+  <li><b>Révoquer l'accès Google</b> : via <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>, retirez Archè de la liste. Les fichiers déjà déposés restent dans votre Drive tant que les données n'ont pas été effacées.</li>
+  <li><b>Réinstaller sur un nouvel appareil</b> : activez la synchronisation, ressaisissez la même phrase, puis « Se connecter et synchroniser maintenant » ; la première synchro ramène les données depuis le Drive.</li>
+</ol>
+
+<h2>Si ça ne fonctionne pas</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Bouton Drive désactivé ou autorisation refusée</h3>
+    <p>Vérifiez que l'option <b>« Activer la synchronisation Drive (consentement explicite) »</b> est cochée et enregistrée. Si « Autorisation Google Drive refusée. » s'affiche, la fenêtre de consentement Google a été fermée ou refusée : relancez « Se connecter et synchroniser maintenant ».</p>
+  </div>
+  <div class="card">
+    <h3>Déchiffrement impossible</h3>
+    <p>La phrase saisie diffère de celle des autres appareils, ou elle a été oubliée. Chaque appareil déchiffre avec <em>sienne</em> : une phrase différente rend les données existantes illisibles. Ressaisissez la même phrase — à défaut, voir « Phrase perdue » ci-dessus, ou effacez « Tous les appareils » pour repartir de zéro.</p>
+  </div>
+  <div class="card">
+    <h3>Erreur 401 / jeton expiré</h3>
+    <p>Le jeton d'accès ou d'actualisation a expiré (au-delà de 7 jours en statut « Testing »). Reconnectez-vous avec « Se connecter et synchroniser maintenant » : un nouvel échange de jeton repart proprement.</p>
+  </div>
+  <div class="card">
+    <h3>redirect_uri_mismatch ou échec d'échange</h3>
+    <p>L'échange du code d'autorisation a échoué côté configuration (c'est un message d'erreur Google, pas une fuite). Rien n'est perdu : rétablissez en ré-autorisant la connexion ; si l'échec persiste sur Safari ou iPhone, réessayez plus tard — le proxy de jetons ne conserve rien.</p>
+  </div>
+</div>
+
+<p style="margin-top:2.2rem">Suite : <a href="tuto-cles.html">Clés API</a> pour brancher vos fournisseurs d'IA, ou <a href="tuto-avancees.html">les fonctions avancées</a> — IA, Jev, recherche web et réglages de lecture.</p>
+
+</div>
+
+<footer>
+  <p>Archè (ARCH3) · v1.0.1 · <a href="index.html">Accueil</a> · <a href="privacy-arch3.html">Confidentialité</a> · Contact : <a href="mailto:dorsal.buscs9l@icloud.com">dorsal.buscs9l@icloud.com</a></p>
+</footer>
+
+</body>
+</html>

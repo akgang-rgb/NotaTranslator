@@ -144,6 +144,7 @@ h2 .kicker, .kicker {
 .card h3 { margin: 0 0 .4rem; font-size: 1.02rem; }
 .card h3::before { content: "◈ "; color: var(--cyan); }
 .card p { margin: 0; color: var(--dim); font-size: .93rem; }
+.card p + p { margin-top: .6rem; }
 
 /* --- étapes --- */
 ol.steps { padding-left: 1.3rem; }

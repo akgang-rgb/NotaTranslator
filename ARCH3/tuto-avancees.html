@@ -9,7 +9,7 @@
 </head>
 <body>
 
-<nav class="nav">
+<nav class="nav" style="flex-wrap:wrap;row-gap:.15rem">
   <a class="brand" href="index.html"><img src="images/icon32.png" alt="">ARCHƎ</a>
   <a class="plain" href="index.html#fonctionnalites">Fonctionnalités</a>
   <a class="plain" href="tuto-discord.html">Tuto Discord</a>
@@ -24,7 +24,7 @@
 <p class="lede">Tout ce qui est <b>facultatif</b> : fournisseurs d'IA, Jev, recherche web, sources sociales, YouTube, synchro Drive et réglages de lecture. Chaque brique s'active séparément dans les options d'Archè — et rien n'est requis pour utiliser l'extension au quotidien.</p>
 
 <h2>Fournisseurs d'IA — votre clé, votre choix</h2>
-<p>Les extraits de la page en cours partent vers le fournisseur que <b>vous</b> configurez, pour générer résumés et aides à la lecture. La politique de ce fournisseur s'applique alors à ces requêtes.</p>
+<p>Les extraits de la page en cours partent vers le fournisseur que <b>vous</b> configurez, pour générer résumés et aides à la lecture. La politique de ce fournisseur s'applique alors à ces requêtes. Pour créer les comptes et récupérer les clés une par une : <a href="tuto-cles.html">tutoriel Comptes &amp; clés API</a>.</p>
 <ol class="steps">
   <li><b>Groq — conseillé pour commencer</b> : créez une clé d'essai sur <a href="https://console.groq.com/keys" rel="noopener">console.groq.com/keys</a>, activez « Activer Groq » dans les options, collez la clé. Modèle conseillé : <code>llama-3.3-70b-versatile</code>.</li>
   <li><b>OpenRouter</b> : clé sur <a href="https://openrouter.ai/keys" rel="noopener">openrouter.ai/keys</a> — un seul compte pour des dizaines de modèles, dont beaucoup gratuits.</li>
@@ -80,7 +80,7 @@
 <p class="lede" style="margin-top:.9rem">Les liens trouvés subissent les mêmes filtres que la recherche web : sensibilité, paywall, unicité.</p>
 
 <h2>Synchro Drive — simple par construction</h2>
-<p>Facultative et désactivée par défaut. Vos propositions, observations et retours sont <b>chiffrés sur votre appareil (AES-GCM)</b> puis envoyés dans votre espace privé Google Drive (<code>appDataFolder</code>). Google ne reçoit jamais la clé de chiffrement ; rien n'est lisible dans votre Drive.</p>
+<p>Facultative et désactivée par défaut. Vos propositions, observations et retours sont <b>chiffrés sur votre appareil (AES-GCM)</b> puis envoyés dans votre espace privé Google Drive (<code>appDataFolder</code>). Google ne reçoit jamais la clé de chiffrement ; rien n'est lisible dans votre Drive. Schéma des échanges, authentification et gestion complète : <a href="tuto-drive.html">tutoriel Synchro Google Drive</a>.</p>
 <ol class="steps">
   <li>Dans les options, section Drive : activez la synchronisation.</li>
   <li>Définissez une <b>phrase de chiffrement</b> (12 caractères minimum). Elle n'est <em>jamais</em> envoyée — elle reste dans le coffre local, avec vos clés IA.</li>
